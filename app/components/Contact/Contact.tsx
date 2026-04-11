@@ -59,12 +59,34 @@ export default function Contact() {
     
     setStatus("sending");
     
-    const text = `Hello Mukem, my name is ${form.name} (${form.email}).\n\nSubject: ${form.subject}\n\nMessage: ${form.message}`;
-    const waUrl = `https://wa.me/237678039120?text=${encodeURIComponent(text)}`;
-    window.open(waUrl, "_blank");
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "YOUR_ACCESS_KEY_HERE",
+          name: form.name,
+          email: form.email,
+          subject: form.subject,
+          message: form.message,
+          from_name: "Portfolio Contact Form",
+        }),
+      });
 
-    setStatus("sent");
-    setForm({ name: "", email: "", subject: "", message: "" });
+      const result = await response.json();
+      if (result.success) {
+        setStatus("sent");
+        setForm({ name: "", email: "", subject: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch (error) {
+      setStatus("error");
+    }
+
     setTimeout(() => setStatus("idle"), 4000);
   };
 
