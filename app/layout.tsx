@@ -1,20 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import Navbar from "@/app/components/Navbar/Navbar";
 import Footer from "@/app/components/Footer/Footer";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  display: "swap",
-  variable: "--font-inter",
-});
-
 export const metadata: Metadata = {
-  title: "Your Name | Frontend Developer",
+  title: "Mukem Maxcel Mbawei | Web Developer",
   description:
-    "Frontend Developer specialising in React, Next.js, and UI/UX design. Building beautiful, performant web experiences that drive results.",
+    "Web Developer specialising in modern applications. Building beautiful, performant web experiences that drive results.",
   keywords: [
     "frontend developer",
     "React developer",
@@ -23,19 +15,19 @@ export const metadata: Metadata = {
     "web developer",
     "portfolio",
   ],
-  authors: [{ name: "Your Name" }],
+  authors: [{ name: "Mukem Maxcel Mbawei" }],
   openGraph: {
-    title: "Your Name | Frontend Developer",
+    title: "Mukem Maxcel Mbawei | Web Developer",
     description:
-      "Frontend Developer specialising in React, Next.js, and UI/UX design.",
+      "Web Developer specialising in modern applications.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Your Name | Frontend Developer",
+    title: "Mukem Maxcel Mbawei | Web Developer",
     description:
-      "Frontend Developer specialising in React, Next.js, and UI/UX design.",
+      "Web Developer specialising in modern applications.",
   },
   robots: { index: true, follow: true },
 };
@@ -50,7 +42,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en">
       <body>
         <Navbar />
         <main>{children}</main>

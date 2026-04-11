@@ -52,9 +52,17 @@ export default function Contact() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!form.name || !form.email || !form.subject || !form.message) {
+      alert("Please fill in all the required fields.");
+      return;
+    }
+    
     setStatus("sending");
-    // Simulate async submission — wire up to real endpoint later
-    await new Promise(r => setTimeout(r, 1500));
+    
+    const text = `Hello Mukem, my name is ${form.name} (${form.email}).\n\nSubject: ${form.subject}\n\nMessage: ${form.message}`;
+    const waUrl = `https://wa.me/237678039120?text=${encodeURIComponent(text)}`;
+    window.open(waUrl, "_blank");
+
     setStatus("sent");
     setForm({ name: "", email: "", subject: "", message: "" });
     setTimeout(() => setStatus("idle"), 4000);

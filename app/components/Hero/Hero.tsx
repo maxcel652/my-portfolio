@@ -10,24 +10,24 @@ const ROLES = personalInfo.roles;
 const PARTICLES = Array.from({ length: 60 }, (_, i) => ({
   id: i,
   left: `${Math.random() * 100}%`,
-  delay:    `${Math.random() * 8}s`,
+  delay: `${Math.random() * 8}s`,
   duration: `${6 + Math.random() * 6}s`,
   size: `${1 + Math.random() * 2}px`,
 }));
 
 const FLOAT_ICONS = [
-  { icon: "⚛️",  top: "18%", right: "22%", delay: "0s",    size: "2rem"  },
-  { icon: "🚀",  top: "58%", right: "38%", delay: "1.2s",  size: "1.7rem"},
-  { icon: "📱",  top: "72%", right: "18%", delay: "0.7s",  size: "1.6rem"},
-  { icon: "💻",  top: "30%", right: "52%", delay: "2s",    size: "1.5rem"},
-  { icon: "🎨",  top: "82%", right: "48%", delay: "1.5s",  size: "1.4rem"},
+  { icon: "⚛️", top: "18%", right: "22%", delay: "0s", size: "2rem" },
+  { icon: "🚀", top: "58%", right: "38%", delay: "1.2s", size: "1.7rem" },
+  { icon: "📱", top: "72%", right: "18%", delay: "0.7s", size: "1.6rem" },
+  { icon: "💻", top: "30%", right: "52%", delay: "2s", size: "1.5rem" },
+  { icon: "🎨", top: "82%", right: "48%", delay: "1.5s", size: "1.4rem" },
 ];
 
 export default function Hero() {
-  const [roleIdx,   setRoleIdx]   = useState(0);
+  const [roleIdx, setRoleIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
-  const [deleting,  setDeleting]  = useState(false);
-  const [loaded,    setLoaded]    = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Typewriter
@@ -69,7 +69,7 @@ export default function Hero() {
       </div>
 
       {/* Ambient orbs */}
-      <div className={`orb orb-pink ${styles.orbLeft}`}  style={{ width: "500px", height: "500px" }} aria-hidden="true" />
+      <div className={`orb orb-pink ${styles.orbLeft}`} style={{ width: "500px", height: "500px" }} aria-hidden="true" />
       <div className={`orb orb-violet ${styles.orbRight}`} style={{ width: "400px", height: "400px" }} aria-hidden="true" />
 
       <div className={`container ${styles.content}`}>
@@ -81,7 +81,7 @@ export default function Hero() {
           </div>
 
           <h1 className={styles.heading}>
-            <span className={styles.gradLine}>Frontend</span>{" "}
+            <span className={styles.gradLine}>Web</span>{" "}
             <span className={styles.whiteLine}>Developer</span>
           </h1>
 
@@ -105,7 +105,7 @@ export default function Hero() {
           </div>
 
           <div className={styles.socials}>
-            <a href={personalInfo.github}   target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="GitHub">
+            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className={styles.socialLink} aria-label="GitHub">
               <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
                 <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
               </svg>

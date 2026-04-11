@@ -18,7 +18,7 @@ export const personalInfo = {
     "My expertise spans modern frontend frameworks, creating responsive, user-friendly interfaces, and ensuring that great design is matched by exceptional code quality.",
   ],
   email: "maxcelmbawei@gmail.com", // Just guessing or use a placeholder, wait we had "contact@example.com"
-  phone: "+237 600000000", // placeholder
+  phone: "+237678039120",
   location: "Worldwide",
   github: "https://github.com/maxcel652",
   linkedin: "https://www.linkedin.com/in/mukem-maxcel/",

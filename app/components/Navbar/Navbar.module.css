@@ -160,7 +160,7 @@
 }
 
 /* ── Responsive ── */
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .links, .cvBtn { display: none; }
   .hamburger { display: flex; }
   .mobileMenu { display: flex; }
