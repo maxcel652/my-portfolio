@@ -1,0 +1,172 @@
+.section {
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.orbLeft  { top: 5%;  left: -10%; opacity: 0.2; }
+.orbRight { bottom: 0; right: -5%; opacity: 0.2; animation-delay: 4s; }
+
+/* ── Two-column grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  margin-top: 4rem;
+  align-items: center;
+}
+
+/* ── Image / Avatar column ── */
+.imageCol { display: flex; justify-content: center; }
+
+.avatarCard {
+  position: relative;
+  width: 320px;
+}
+
+.bigAvatar {
+  width: 300px;
+  height: 380px;
+  border-radius: var(--r-xl);
+  background: linear-gradient(145deg, rgba(139,92,246,0.2), rgba(217,70,239,0.2));
+  border: 1px solid var(--border-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--glow-violet), inset 0 0 60px rgba(139,92,246,0.05);
+  overflow: hidden;
+  position: relative;
+}
+
+.bigAvatar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grad-subtle);
+  border-radius: inherit;
+}
+
+.bigInitials {
+  font-size: 5rem;
+  font-weight: 900;
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.04em;
+  position: relative;
+  z-index: 1;
+}
+
+/* Floating badge cards */
+.badge1,
+.badge2 {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  background: rgba(3, 0, 20, 0.9);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-card);
+  animation: float 4s ease-in-out infinite;
+}
+
+.badge1 { bottom: 50px; right: -30px; animation-delay: 0s;   }
+.badge2 { top: 30px;    right: -30px; animation-delay: 1.5s; }
+
+.badgeIcon { font-size: 1.4rem; }
+
+.badgeLabel {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.badgeValue {
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Text column ── */
+.textCol { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.roleTitle {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.bio {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* Highlights */
+.highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  list-style: none;
+  margin-top: 0.5rem;
+}
+
+.highlight {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.highlightIcon { color: var(--pink); font-size: 0.75rem; }
+
+/* Info pills */
+.infoPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.pillIcon { font-size: 1rem; }
+
+/* Actions */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; gap: 3rem; }
+  .imageCol { order: -1; }
+  .avatarCard { width: 260px; }
+  .bigAvatar  { width: 240px; height: 300px; }
+  .badge1, .badge2 { right: -10px; }
+  .highlights { grid-template-columns: 1fr; }
+}

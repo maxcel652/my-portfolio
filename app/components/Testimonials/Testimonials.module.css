@@ -1,0 +1,145 @@
+.section {
+  background: var(--bg-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+.orb { top: 10%; left: -8%; opacity: 0.2; }
+
+/* ── Carousel wrapper ── */
+.carouselWrap {
+  max-width: 760px;
+  margin: 3rem auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ── Quote Card ── */
+.quoteCard {
+  width: 100%;
+  padding: 2.5rem 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  animation: scale-in 0.4s var(--ease) both;
+}
+
+.quoteIcon {
+  position: absolute;
+  top: 1.25rem;
+  right: 2rem;
+  font-size: 5rem;
+  line-height: 1;
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0.25;
+  font-family: Georgia, serif;
+  pointer-events: none;
+}
+
+.stars { display: flex; gap: 2px; color: #fbbf24; }
+
+.quote {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-style: italic;
+  position: relative;
+  z-index: 1;
+}
+
+/* Author */
+.author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.authorAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--grad-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: var(--glow-pink);
+}
+
+.authorName {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.authorRole {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+/* ── Controls ── */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.arrowBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-glass);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--t-base);
+}
+
+.arrowBtn:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+  background: rgba(217,70,239,0.1);
+  transform: scale(1.1);
+}
+
+.dots { display: flex; gap: 0.5rem; }
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  border: none;
+  cursor: pointer;
+  transition: all var(--t-base);
+  padding: 0;
+}
+
+.dotActive {
+  background: var(--grad-primary);
+  width: 24px;
+  border-radius: var(--r-full);
+  box-shadow: var(--glow-pink);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .quoteCard { padding: 1.75rem 1.5rem; }
+  .quoteIcon { display: none; }
+  .quote { font-size: 0.95rem; }
+}
