@@ -5,19 +5,19 @@ import { useIntersectionObserver } from "@/app/hooks/useIntersectionObserver";
 import styles from "./About.module.css";
 
 const highlights = [
-  { label: "Clean Code",       icon: "✦" },
+  { label: "Clean Code", icon: "✦" },
   { label: "Pixel-Perfect UI", icon: "✦" },
-  { label: "Performance First",icon: "✦" },
-  { label: "Accessibility",    icon: "✦" },
+  { label: "Performance First", icon: "✦" },
+  { label: "Accessibility", icon: "✦" },
 ];
 
 export default function About() {
-  const { ref: leftRef,  isVisible: leftVis  } = useIntersectionObserver<HTMLDivElement>({ threshold: 0.2 });
+  const { ref: leftRef, isVisible: leftVis } = useIntersectionObserver<HTMLDivElement>({ threshold: 0.2 });
   const { ref: rightRef, isVisible: rightVis } = useIntersectionObserver<HTMLDivElement>({ threshold: 0.2 });
 
   return (
     <section id="about" className={`section-wrapper ${styles.section}`}>
-      <div className={`orb orb-pink ${styles.orbLeft}`}   style={{ width: "400px", height: "400px" }} aria-hidden="true" />
+      <div className={`orb orb-pink ${styles.orbLeft}`} style={{ width: "400px", height: "400px" }} aria-hidden="true" />
       <div className={`orb orb-violet ${styles.orbRight}`} style={{ width: "300px", height: "300px" }} aria-hidden="true" />
 
       <div className="container">
@@ -32,7 +32,7 @@ export default function About() {
           >
             <div className={styles.avatarCard}>
               <div className={styles.bigAvatar}>
-                <span className={styles.bigInitials}>YN</span>
+                <span className={styles.bigInitials}>M-M</span>
               </div>
 
               {/* Floating badge cards */}
@@ -40,7 +40,7 @@ export default function About() {
                 <span className={styles.badgeIcon}>⚡</span>
                 <div>
                   <div className={styles.badgeLabel}>Experience</div>
-                  <div className={styles.badgeValue}>3+ Years</div>
+                  <div className={styles.badgeValue}>2+ Years</div>
                 </div>
               </div>
 
@@ -48,7 +48,7 @@ export default function About() {
                 <span className={styles.badgeIcon}>🏆</span>
                 <div>
                   <div className={styles.badgeLabel}>Projects</div>
-                  <div className={styles.badgeValue}>20+ Done</div>
+                  <div className={styles.badgeValue}>9+ Done</div>
                 </div>
               </div>
             </div>
@@ -60,7 +60,7 @@ export default function About() {
             className={`reveal-right ${rightVis ? "visible" : ""} ${styles.textCol}`}
           >
             <h3 className={styles.roleTitle}>
-              Frontend Developer &amp; UI/UX Enthusiast
+              Web Developer &amp; UI/UX Enthusiast
             </h3>
 
             {personalInfo.bio.map((para, i) => (

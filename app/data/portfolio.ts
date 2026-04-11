@@ -10,16 +10,18 @@ export const personalInfo = {
     "Frontend Engineer",
     "UI/UX Enthusiast",
     "Scalable App Builder",
+    "Freelancer",
   ],
   tagline:
     "Building scalable, intuitive, and modern web applications with over 2 years of practical experience.",
   bio: [
-    "I am a web developer with over 2+ years of practical experience building scalable and intuitive applications. Throughout my career, I've had the pleasure of satisfying 5+ clients and working for notable companies like TraitZ Tech, Telnet, and DIGE, always focusing on delivering highly intuitive web apps.",
+    "I am a freelance web developer with over 2+ years of practical experience building scalable and intuitive applications. Telnet and DIGE are where my skills are currently being utilized. Throughout my career, I've had the pleasure of satisfying 5+ clients and working for notable companies like TraitZ Tech, always focusing on delivering highly intuitive web apps.",
     "My expertise spans modern frontend frameworks, creating responsive, user-friendly interfaces, and ensuring that great design is matched by exceptional code quality.",
+    "I am based in Bamenda but I am dynamic and available to travel for meetings as needed.",
   ],
-  email: "maxcelmbawei@gmail.com", // Just guessing or use a placeholder, wait we had "contact@example.com"
+  email: "mukemmbawei@gmail.com", // Just guessing or use a placeholder, wait we had "contact@example.com"
   phone: "+237678039120",
-  location: "Worldwide",
+  location: "Based in Bamenda (Dynamic/Available for travel)",
   github: "https://github.com/maxcel652",
   linkedin: "https://www.linkedin.com/in/mukem-maxcel/",
   cvUrl: "/projects/Mukem.pdf",
@@ -29,16 +31,16 @@ export const personalInfo = {
 // ── Stats ────────────────────────────────────────────────────
 export const stats = [
   { value: 10, suffix: "+", label: "Projects Completed" },
-  { value: 5,  suffix: "+", label: "Happy Clients" },
-  { value: 2,  suffix: "+", label: "Years Experience" },
+  { value: 5, suffix: "+", label: "Happy Clients" },
+  { value: 2, suffix: "+", label: "Years Experience" },
   { value: 100, suffix: "%", label: "Client Satisfaction" },
 ];
 
 // ── Clients / Companies ──────────────────────────────────────
 export const clients = [
-  { name: "TraitZ Tech",     initial: "TT" },
-  { name: "Telnet",          initial: "TN" },
-  { name: "DIGE",            initial: "DG" },
+  { name: "TraitZ Tech", initial: "TT" },
+  { name: "Telnet", initial: "TN" },
+  { name: "DIGE", initial: "DG" },
 ];
 
 // ── Skills ───────────────────────────────────────────────────
@@ -99,22 +101,22 @@ export const experience = [
   {
     role: "Web Developer",
     company: "Telnet",
-    period: "Previous experience",
+    period: "Current",
     location: "Remote / On-site",
     description:
       "Collaborated with diverse teams to develop modern software applications, enhancing both performance and user engagement.",
     technologies: ["React", "CSS3", "HTML5", "Git"],
-    current: false,
+    current: true,
   },
   {
     role: "Web Developer",
     company: "DIGE",
-    period: "Previous experience",
+    period: "Current",
     location: "Remote / On-site",
     description:
       "Built resilient and dynamic frontends focusing on robust architecture and smooth UI/UX.",
     technologies: ["JavaScript", "UI Design Core", "APIs"],
-    current: false,
+    current: true,
   },
 ];
 

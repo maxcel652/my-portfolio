@@ -126,18 +126,21 @@
   display: none;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 1rem var(--container-px) 1.5rem;
+  padding: 0 var(--container-px);
   background: rgba(3, 0, 20, 0.97);
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
-  border-top: 1px solid var(--border);
   max-height: 0;
   overflow: hidden;
-  transition: max-height var(--t-slow), padding var(--t-base);
+  opacity: 0;
+  transition: max-height var(--t-slow), padding var(--t-base), opacity var(--t-base);
 }
 
 .mobileMenu.mobileOpen {
   max-height: 500px;
+  padding: 2.5rem var(--container-px) 1.5rem;
+  border-top: 1px solid var(--border);
+  opacity: 1;
 }
 
 .mobileLink {
