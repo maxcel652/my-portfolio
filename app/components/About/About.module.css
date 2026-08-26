@@ -130,7 +130,13 @@
   font-weight: 500;
 }
 
-.highlightIcon { color: var(--pink); font-size: 0.75rem; }
+.highlightDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 6px var(--pink);
+}
 
 /* Info pills */
 .infoPills {

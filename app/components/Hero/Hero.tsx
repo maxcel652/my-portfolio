@@ -7,20 +7,65 @@ import { personalInfo } from "@/app/data/portfolio";
 import styles from "./Hero.module.css";
 
 const ROLES = personalInfo.roles;
-const PARTICLES = Array.from({ length: 60 }, (_, i) => ({
+
+// Deterministic particle positions to eliminate React SSR/Client hydration mismatches
+const PARTICLES = Array.from({ length: 45 }, (_, i) => ({
   id: i,
-  left: `${Math.random() * 100}%`,
-  delay: `${Math.random() * 8}s`,
-  duration: `${6 + Math.random() * 6}s`,
-  size: `${1 + Math.random() * 2}px`,
+  left: `${(i * 2.2 + 2) % 96}%`,
+  delay: `${((i * 0.35) % 7).toFixed(2)}s`,
+  duration: `${(6 + ((i * 0.45) % 6)).toFixed(2)}s`,
+  size: `${(1.2 + ((i * 0.08) % 1.8)).toFixed(2)}px`,
 }));
 
+// Clean SVG Tech Float Badges instead of cluttered emojis
 const FLOAT_ICONS = [
-  { icon: "⚛️", top: "18%", right: "22%", delay: "0s", size: "2rem" },
-  { icon: "🚀", top: "58%", right: "38%", delay: "1.2s", size: "1.7rem" },
-  { icon: "📱", top: "72%", right: "18%", delay: "0.7s", size: "1.6rem" },
-  { icon: "💻", top: "30%", right: "52%", delay: "2s", size: "1.5rem" },
-  { icon: "🎨", top: "82%", right: "48%", delay: "1.5s", size: "1.4rem" },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="22" height="22">
+        <circle cx="12" cy="12" r="2" fill="currentColor"/>
+        <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(0 12 12)"/>
+        <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/>
+        <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/>
+      </svg>
+    ),
+    top: "16%",
+    right: "18%",
+    delay: "0s",
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+        <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+        <line x1="12" y1="18" x2="12.01" y2="18" strokeWidth="3" />
+      </svg>
+    ),
+    top: "72%",
+    right: "14%",
+    delay: "0.8s",
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+        <polyline points="16 18 22 12 16 6" />
+        <polyline points="8 6 2 12 8 18" />
+      </svg>
+    ),
+    top: "28%",
+    right: "78%",
+    delay: "1.8s",
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+        <line x1="8" y1="21" x2="16" y2="21" />
+        <line x1="12" y1="17" x2="12" y2="21" />
+      </svg>
+    ),
+    top: "80%",
+    right: "72%",
+    delay: "1.2s",
+  },
 ];
 
 export default function Hero() {
@@ -33,37 +78,47 @@ export default function Hero() {
   // Typewriter
   useEffect(() => {
     const current = ROLES[roleIdx];
-    const speed = deleting ? 40 : 80;
+    const speed = deleting ? 35 : 75;
 
     if (!deleting && displayed === current) {
-      timeoutRef.current = setTimeout(() => setDeleting(true), 2000);
+      timeoutRef.current = setTimeout(() => setDeleting(true), 2200);
       return;
     }
     if (deleting && displayed === "") {
       setDeleting(false);
-      setRoleIdx(p => (p + 1) % ROLES.length);
+      setRoleIdx((p) => (p + 1) % ROLES.length);
       return;
     }
     timeoutRef.current = setTimeout(() => {
-      setDisplayed(p =>
+      setDisplayed((p) =>
         deleting ? p.slice(0, -1) : current.slice(0, p.length + 1)
       );
     }, speed);
 
-    return () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); };
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
   }, [displayed, deleting, roleIdx]);
 
-  useEffect(() => { setLoaded(true); }, []);
+  useEffect(() => {
+    setLoaded(true);
+  }, []);
 
   return (
     <section id="home" className={styles.hero}>
       {/* Particle background */}
       <div className={styles.particles} aria-hidden="true">
-        {PARTICLES.map(p => (
+        {PARTICLES.map((p) => (
           <span
             key={p.id}
             className={styles.particle}
-            style={{ left: p.left, animationDelay: p.delay, animationDuration: p.duration, width: p.size, height: p.size }}
+            style={{
+              left: p.left,
+              animationDelay: p.delay,
+              animationDuration: p.duration,
+              width: p.size,
+              height: p.size,
+            }}
           />
         ))}
       </div>
@@ -77,11 +132,11 @@ export default function Hero() {
         <div className={`${styles.left} ${loaded ? styles.loaded : ""}`}>
           <div className={styles.badge}>
             <span className={styles.badgeDot} />
-            Available for work
+            Available for Engineering Roles &amp; Projects
           </div>
 
           <h1 className={styles.heading}>
-            <span className={styles.gradLine}>Web</span>{" "}
+            <span className={styles.gradLine}>Full-Stack</span>{" "}
             <span className={styles.whiteLine}>Developer</span>
           </h1>
 
@@ -94,13 +149,13 @@ export default function Hero() {
 
           <div className={styles.cta}>
             <Link href="/projects" className="btn btn-primary" id="hero-view-work">
-              View My Work
+              View Work
             </Link>
             <a href={personalInfo.cvUrl} download className="btn btn-outline" id="hero-download-cv">
-              ⬇ Download CV
+              Download CV
             </a>
             <Link href="/contact" className="btn btn-ghost" id="hero-contact">
-              Contact Me
+              Contact
             </Link>
           </div>
 
@@ -132,30 +187,35 @@ export default function Hero() {
         {/* RIGHT — avatar */}
         <div className={`${styles.right} ${loaded ? styles.loaded : ""}`}>
           <div className={styles.avatarWrapper}>
-            {/* Rotating ring */}
             <div className={styles.ring} aria-hidden="true" />
             <div className={styles.ring2} aria-hidden="true" />
 
-            {/* Placeholder avatar or real image */}
             <div className={styles.avatar}>
               <div className={styles.avatarInner}>
                 {personalInfo.avatar ? (
-                  <Image src={personalInfo.avatar} alt="Avatar" fill style={{ objectFit: "cover" }} />
+                  <Image
+                    src={personalInfo.avatar}
+                    alt="Mukem Maxcel Mbawei"
+                    fill
+                    sizes="(max-width: 1024px) 220px, 300px"
+                    style={{ objectFit: "cover" }}
+                    priority
+                  />
                 ) : (
                   <>
                     <span className={styles.avatarInitials}>MM</span>
-                    <span className={styles.avatarSub}>Frontend Dev</span>
+                    <span className={styles.avatarSub}>Full-Stack Dev</span>
                   </>
                 )}
               </div>
             </div>
 
-            {/* Floating tech icons */}
+            {/* Floating tech badges */}
             {FLOAT_ICONS.map((fi, i) => (
               <div
                 key={i}
                 className={styles.floatIcon}
-                style={{ top: fi.top, right: fi.right, animationDelay: fi.delay, fontSize: fi.size }}
+                style={{ top: fi.top, right: fi.right, animationDelay: fi.delay }}
                 aria-hidden="true"
               >
                 {fi.icon}

@@ -7,12 +7,14 @@ import { personalInfo } from "@/app/data/portfolio";
 import styles from "./Navbar.module.css";
 
 const navLinks = [
-  { href: "/",           label: "Home"       },
-  { href: "/about",      label: "About"      },
-  { href: "/skills",     label: "Skills"     },
-  { href: "/experience", label: "Experience" },
-  { href: "/projects",   label: "Projects"   },
-  { href: "/contact",    label: "Hire Me"    },
+  { href: "/",           label: "Home"         },
+  { href: "/about",      label: "About"        },
+  { href: "/skills",     label: "Skills"       },
+  { href: "/experience", label: "Experience"   },
+  { href: "/projects",   label: "Projects"     },
+  { href: "/archives",   label: "Archives"     },
+  { href: "/achievements", label: "Achievements"},
+  { href: "/contact",    label: "Hire Me"      },
 ];
 
 export default function Navbar() {

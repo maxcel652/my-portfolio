@@ -1,0 +1,350 @@
+.section {
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.orbLeft {
+  top: 20%;
+  left: -10%;
+  opacity: 0.15;
+}
+
+.orbRight {
+  bottom: 10%;
+  right: -10%;
+  opacity: 0.15;
+}
+
+/* Tab Navigation */
+.tabNav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+.tabBtn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--r-full);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--t-base);
+}
+
+.tabBtn:hover {
+  border-color: var(--pink);
+  color: var(--text-primary);
+  background: rgba(217, 70, 239, 0.1);
+}
+
+.activeTab {
+  background: var(--grad-primary);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: var(--glow-pink);
+  font-weight: 600;
+}
+
+/* Content Layout */
+.contentGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.blockTitle {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+}
+
+.icon {
+  font-size: 1.2rem;
+}
+
+/* Card Grids */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.listGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Achievement Card */
+.achievementCard {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform var(--t-base), border-color var(--t-base);
+}
+
+.achievementCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--pink);
+}
+
+.badgeRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rankBadge {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--pink);
+  background: rgba(217, 70, 239, 0.12);
+  border: 1px solid rgba(217, 70, 239, 0.3);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--r-full);
+  letter-spacing: 0.04em;
+}
+
+.typeBadge {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--r-full);
+}
+
+.itemTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.itemDesc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Education Card */
+.eduCard {
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.eduHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.eduDegree {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--pink);
+}
+
+.eduPeriod {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--r-full);
+}
+
+.eduInst {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.eduDetails {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Leadership Card */
+.leadCard {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.orgName {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--violet);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.chip {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--r-full);
+}
+
+/* Accolades */
+.accoladeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.accoladeCard {
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.accIcon {
+  font-size: 1.75rem;
+}
+
+.accTitle {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.accIssuer {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.accDate {
+  color: var(--pink);
+}
+
+/* References */
+.refCard {
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.refAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--grad-primary);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.refInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.refName {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.refTitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.refActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+}
+
+.refLink {
+  font-size: 0.82rem;
+  color: var(--pink);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+
+.refLink:hover {
+  color: var(--violet);
+  text-decoration: underline;
+}
+
+/* Meta Row (Languages & Interests) */
+.metaRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.metaCard {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.metaLabel {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.metaChip {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  background: rgba(217, 70, 239, 0.08);
+  border: 1px solid rgba(217, 70, 239, 0.25);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--r-full);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .eduHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

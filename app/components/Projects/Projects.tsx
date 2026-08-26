@@ -23,7 +23,7 @@ const LiveIcon = () => (
 );
 
 export default function Projects() {
-  const [tab, setTab] = useState<Tab>("github");
+  const [tab, setTab] = useState<Tab>("real");
   const { ref, isVisible } = useIntersectionObserver<HTMLDivElement>({ threshold: 0.1 });
 
   return (
