@@ -4,8 +4,18 @@
   overflow: hidden;
 }
 
-.orbLeft  { top: 5%;    left: -10%; opacity: 0.2; }
-.orbRight { bottom: 5%; right: -8%; opacity: 0.2; animation-delay: 3s; }
+.orbLeft {
+  top: 5%;
+  left: -10%;
+  opacity: 0.2;
+}
+
+.orbRight {
+  bottom: 5%;
+  right: -8%;
+  opacity: 0.2;
+  animation-delay: 3s;
+}
 
 /* ── Two-column layout ── */
 .grid {
@@ -82,38 +92,45 @@
   transition: color var(--t-fast);
 }
 
-a.contactValue:hover { color: var(--pink); }
+a.contactValue:hover {
+  color: var(--pink);
+}
 
 /* Social buttons */
 .socials {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .socialBtn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1.1rem;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
   border-radius: var(--r-full);
   border: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
   background: var(--bg-glass);
+  white-space: nowrap;
   transition: all var(--t-base);
 }
 
 .socialBtn:hover {
   color: var(--pink);
   border-color: var(--pink);
-  background: rgba(217, 70, 239, 0.1);
+  background: rgba(0, 242, 254, 0.08);
   transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 242, 254, 0.15);
 }
 
 /* ── Form column ── */
-.formCol { width: 100%; }
+.formCol {
+  width: 100%;
+}
 
 .form {
   padding: 2.25rem;
@@ -158,7 +175,9 @@ a.contactValue:hover { color: var(--pink); }
   outline: none;
 }
 
-.input::placeholder { color: var(--text-faint); }
+.input::placeholder {
+  color: var(--text-faint);
+}
 
 .input:focus {
   border-color: var(--pink);
@@ -185,7 +204,7 @@ a.contactValue:hover { color: var(--pink); }
   display: inline-block;
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(255,255,255,0.3);
+  border: 2px solid rgba(255, 255, 255, 0.3);
   border-top-color: #fff;
   border-radius: 50%;
   animation: spin-slow 0.7s linear infinite;
@@ -205,9 +224,39 @@ a.contactValue:hover { color: var(--pink); }
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
-  .grid { grid-template-columns: 1fr; gap: 2.5rem; }
-  .formRow { grid-template-columns: 1fr; }
+  .section {
+    margin-top: 2rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
 }
+
+@media (max-width: 600px) {
+  .socials {
+    gap: 0.5rem;
+  }
+
+  .socialBtn {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.75rem;
+  }
+}
+
 @media (max-width: 480px) {
-  .form { padding: 1.5rem; }
+  .form {
+    padding: 1.5rem;
+  }
+
+  .socialBtn {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.65rem;
+    gap: 0.35rem;
+  }
 }

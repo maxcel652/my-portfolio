@@ -4,8 +4,18 @@
   overflow: hidden;
 }
 
-.orbLeft  { top: 5%;  left: -10%; opacity: 0.2; }
-.orbRight { bottom: 0; right: -5%; opacity: 0.2; animation-delay: 4s; }
+.orbLeft {
+  top: 5%;
+  left: -10%;
+  opacity: 0.2;
+}
+
+.orbRight {
+  bottom: 0;
+  right: -5%;
+  opacity: 0.2;
+  animation-delay: 4s;
+}
 
 /* ── Two-column grid ── */
 .grid {
@@ -17,7 +27,10 @@
 }
 
 /* ── Image / Avatar column ── */
-.imageCol { display: flex; justify-content: center; }
+.imageCol {
+  display: flex;
+  justify-content: center;
+}
 
 .avatarCard {
   position: relative;
@@ -28,12 +41,12 @@
   width: 300px;
   height: 380px;
   border-radius: var(--r-xl);
-  background: linear-gradient(145deg, rgba(139,92,246,0.2), rgba(217,70,239,0.2));
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.2), rgba(217, 70, 239, 0.2));
   border: 1px solid var(--border-glow);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--glow-violet), inset 0 0 60px rgba(139,92,246,0.05);
+  box-shadow: var(--glow-violet), inset 0 0 60px rgba(139, 92, 246, 0.05);
   overflow: hidden;
   position: relative;
 }
@@ -74,10 +87,21 @@
   animation: float 4s ease-in-out infinite;
 }
 
-.badge1 { bottom: 50px; right: -30px; animation-delay: 0s;   }
-.badge2 { top: 30px;    right: -30px; animation-delay: 1.5s; }
+.badge1 {
+  bottom: 50px;
+  right: -30px;
+  animation-delay: 0s;
+}
 
-.badgeIcon { font-size: 1.4rem; }
+.badge2 {
+  top: 30px;
+  right: -30px;
+  animation-delay: 1.5s;
+}
+
+.badgeIcon {
+  font-size: 1.4rem;
+}
 
 .badgeLabel {
   font-size: 0.7rem;
@@ -96,7 +120,11 @@
 }
 
 /* ── Text column ── */
-.textCol { display: flex; flex-direction: column; gap: 1.25rem; }
+.textCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
 
 .roleTitle {
   font-size: 1.6rem;
@@ -157,7 +185,9 @@
   color: var(--text-muted);
 }
 
-.pillIcon { font-size: 1rem; }
+.pillIcon {
+  font-size: 1rem;
+}
 
 /* Actions */
 .actions {
@@ -169,10 +199,34 @@
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
-  .grid { grid-template-columns: 1fr; gap: 3rem; }
-  .imageCol { order: -1; }
-  .avatarCard { width: 260px; }
-  .bigAvatar  { width: 240px; height: 300px; }
-  .badge1, .badge2 { right: -10px; }
-  .highlights { grid-template-columns: 1fr; }
+  .section {
+    margin-top: 2rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .imageCol {
+    order: -1;
+  }
+
+  .avatarCard {
+    width: 260px;
+  }
+
+  .bigAvatar {
+    width: 240px;
+    height: 300px;
+  }
+
+  .badge1,
+  .badge2 {
+    right: -10px;
+  }
+
+  .highlights {
+    grid-template-columns: 1fr;
+  }
 }

@@ -4,7 +4,12 @@
   overflow: hidden;
 }
 
-.orb { bottom: -15%; right: -8%; opacity: 0.25; animation-delay: 2s; }
+.orb {
+  bottom: -15%;
+  right: -8%;
+  opacity: 0.25;
+  animation-delay: 2s;
+}
 
 /* ── Client Grid ── */
 .clientGrid {
@@ -87,10 +92,22 @@
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
-  .clientGrid { grid-template-columns: repeat(2, 1fr); }
-  .statsRow   { grid-template-columns: repeat(2, 1fr); }
+  .clientGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .statsRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
+
 @media (max-width: 480px) {
-  .clientGrid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-  .statsRow   { grid-template-columns: 1fr 1fr; }
+  .clientGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .statsRow {
+    grid-template-columns: 1fr 1fr;
+  }
 }

@@ -1,46 +1,46 @@
 /* ============================================================
-   DESIGN TOKENS & CSS VARIABLES
+   DESIGN TOKENS & CSS VARIABLES — High-End Sapphire & Cyber Cyan Palette
    ============================================================ */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
   /* Backgrounds */
-  --bg-primary:   #030014;
-  --bg-secondary: #0d0120;
-  --bg-section:   #070118;
-  --bg-card:      rgba(20, 8, 40, 0.85);
-  --bg-card-hover:rgba(30, 12, 55, 0.95);
+  --bg-primary:   #080c14;
+  --bg-secondary: #0d1322;
+  --bg-section:   #090e18;
+  --bg-card:      rgba(15, 23, 42, 0.85);
+  --bg-card-hover:rgba(26, 38, 66, 0.95);
   --bg-glass:     rgba(255, 255, 255, 0.04);
   --bg-glass-hover: rgba(255, 255, 255, 0.07);
 
-  /* Accents */
-  --pink:         #d946ef;
-  --violet:       #8b5cf6;
-  --pink-dark:    #b91cd4;
-  --violet-dark:  #6d35e0;
-  --rose:         #f43f5e;
-  --cyan:         #22d3ee;
+  /* Accents - Cyber Cyan, Electric Blue, Emerald, Indigo */
+  --pink:         #00f2fe;
+  --violet:       #3b82f6;
+  --pink-dark:    #0284c7;
+  --violet-dark:  #1d4ed8;
+  --emerald:      #10b981;
+  --cyan:         #00f2fe;
 
   /* Gradients */
-  --grad-primary:     linear-gradient(135deg, #d946ef 0%, #8b5cf6 100%);
-  --grad-primary-rev: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
-  --grad-subtle:      linear-gradient(135deg, rgba(217,70,239,0.15) 0%, rgba(139,92,246,0.15) 100%);
+  --grad-primary:     linear-gradient(135deg, #00f2fe 0%, #3b82f6 50%, #6366f1 100%);
+  --grad-primary-rev: linear-gradient(135deg, #6366f1 0%, #3b82f6 50%, #00f2fe 100%);
+  --grad-subtle:      linear-gradient(135deg, rgba(0, 242, 254, 0.12) 0%, rgba(59, 130, 246, 0.12) 100%);
 
   /* Text */
   --text-primary:   #ffffff;
-  --text-secondary: #e2e8f0;
+  --text-secondary: #f1f5f9;
   --text-muted:     #94a3b8;
   --text-faint:     #64748b;
 
   /* Borders */
-  --border:       rgba(139, 92, 246, 0.2);
-  --border-glow:  rgba(217, 70, 239, 0.4);
+  --border:       rgba(59, 130, 246, 0.22);
+  --border-glow:  rgba(0, 242, 254, 0.45);
 
   /* Shadows / Glows */
-  --glow-pink:   0 0 30px rgba(217, 70, 239, 0.35);
-  --glow-violet: 0 0 30px rgba(139, 92, 246, 0.35);
-  --glow-btn:    0 0 40px rgba(217, 70, 239, 0.5);
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glow-pink:   0 0 30px rgba(0, 242, 254, 0.35);
+  --glow-violet: 0 0 30px rgba(59, 130, 246, 0.35);
+  --glow-btn:    0 0 40px rgba(0, 242, 254, 0.45);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
 
   /* Radius */
   --r-sm:   0.5rem;
@@ -190,8 +190,9 @@ body {
 
 .btn-primary {
   background: var(--grad-primary);
-  color: #fff;
-  box-shadow: 0 4px 20px rgba(217, 70, 239, 0.4);
+  color: #030712;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(0, 242, 254, 0.35);
 }
 
 .btn-primary:hover {
@@ -202,7 +203,7 @@ body {
 .btn-outline {
   background: transparent;
   color: var(--text-primary);
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
 }
 
@@ -210,7 +211,7 @@ body {
   border-color: var(--pink);
   color: var(--pink);
   transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(217,70,239,0.2);
+  box-shadow: 0 4px 20px rgba(0, 242, 254, 0.2);
 }
 
 .btn-ghost {
@@ -300,23 +301,23 @@ body {
 .stagger-children > *:nth-child(6) { transition-delay: 500ms; }
 
 /* ============================================================
-   AMBIENT BACKGROUND ORBS  (reused across sections)
+   AMBIENT BACKGROUND ORBS
    ============================================================ */
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
+  filter: blur(90px);
   pointer-events: none;
-  opacity: 0.4;
+  opacity: 0.35;
   animation: orb-float 8s ease-in-out infinite;
 }
 
 .orb-pink {
-  background: radial-gradient(circle, rgba(217,70,239,0.6), transparent 70%);
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.5), transparent 70%);
 }
 
 .orb-violet {
-  background: radial-gradient(circle, rgba(139,92,246,0.6), transparent 70%);
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.5), transparent 70%);
 }
 
 @keyframes orb-float {
@@ -349,8 +350,8 @@ body {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(217,70,239,0.4); }
-  50%       { box-shadow: 0 0 50px rgba(217,70,239,0.8); }
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 242, 254, 0.4); }
+  50%       { box-shadow: 0 0 50px rgba(0, 242, 254, 0.8); }
 }
 
 @keyframes spin-slow {
@@ -369,28 +370,6 @@ body {
   100% { background-position: 0%   50%; }
 }
 
-@keyframes slide-in-left {
-  from { opacity: 0; transform: translateX(-60px); }
-  to   { opacity: 1; transform: translateX(0);     }
-}
-
-@keyframes slide-in-right {
-  from { opacity: 0; transform: translateX(60px);  }
-  to   { opacity: 1; transform: translateX(0);     }
-}
-
-@keyframes scale-in {
-  from { opacity: 0; transform: scale(0.85); }
-  to   { opacity: 1; transform: scale(1);    }
-}
-
-@keyframes particle-drift {
-  0%        { transform: translateY(100vh) translateX(0);      opacity: 0; }
-  10%       { opacity: 0.8; }
-  90%       { opacity: 0.8; }
-  100%      { transform: translateY(-100px) translateX(50px); opacity: 0; }
-}
-
 /* ============================================================
    FOCUS / ACCESSIBILITY
    ============================================================ */
@@ -400,9 +379,6 @@ body {
   border-radius: 3px;
 }
 
-/* ============================================================
-   RESPONSIVE MEDIA QUERIES (global helpers)
-   ============================================================ */
 @media (max-width: 768px) {
   :root {
     --section-py: 4rem;

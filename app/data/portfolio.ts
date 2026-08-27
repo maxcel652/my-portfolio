@@ -15,8 +15,9 @@ export const personalInfo = {
   tagline:
     "Full-Stack Mobile & Web Developer with 3+ years of experience architecting cross-platform applications, leading development teams, and shipping production software.",
   bio: [
-    "I am a full-stack mobile and web developer with over 3 years of hands-on experience building cross-platform applications and leading engineering workflows. Currently, I am the Co-Founder at KASH and Founding Frontend Lead at TRAITZ ACADEMY.",
+    "I am Mukem Maxcel Mbawei, a full-stack mobile and web developer with over 3 years of hands-on experience building cross-platform applications and leading engineering workflows. Currently, I am the Co-Founder at KASH and Founding Frontend Lead at TRAITZ ACADEMY.",
     "My technical stack spans React Native for cross-platform mobile apps, React.js and Next.js for web interfaces, and Python, PHP, MySQL, and Firebase for back-end services. I also work with Docker, network infrastructure, and AI tools to build reliable, high-performance systems.",
+    "As a Christian, my faith guides my work ethic, integrity, and approach to software engineering. I value working in God-fearing, value-driven environments where respect, transparency, and shared purpose are prioritized alongside technical excellence.",
     "I am currently studying for my B.Eng. in Computer Engineering at the National Higher Polytechnic Institute (NAHPI), University of Bamenda. Alongside building software, I supervise software engineering interns at TELNET Cameroon, mentor young developers at Oppnergy, and compete in rapid-prototyping hackathons.",
   ],
   email: "mukemmbawei@gmail.com",
@@ -24,6 +25,10 @@ export const personalInfo = {
   location: "Bamenda, Cameroon (Available for travel)",
   github: "https://github.com/maxcel652",
   linkedin: "https://www.linkedin.com/in/mukem-maxcel/",
+  whatsapp: "https://wa.me/237678039120",
+  facebook: "https://www.facebook.com/profile.php?id=61584613739767",
+  instagram: "https://www.instagram.com/maxcel.dev/",
+  twitter: "https://twitter.com/maxcel652",
   portfolioUrl: "https://mukemmaxcel.netlify.app/",
   cvUrl: "/projects/Mukem.pdf",
   avatar: "/projects/my-photo.jpg",
@@ -33,8 +38,8 @@ export const personalInfo = {
 export const stats = [
   { value: 3, suffix: "+", label: "Years Experience" },
   { value: 9, suffix: "+", label: "Positions & Leadership Roles" },
-  { value: 4, suffix: "+", label: "Live Production Apps" },
-  { value: 40, suffix: "+", label: "Hackathon Competitors Beaten" },
+  { value: 7, suffix: "+", label: "Projects Built" },
+  { value: 4, suffix: "+", label: "Hackathons Attended" },
 ];
 
 // ── Clients / Organizations ──────────────────────────────────

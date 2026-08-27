@@ -101,7 +101,7 @@
 }
 
 /* Socials */
-.socials { display: flex; gap: 0.65rem; }
+.socials { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 .socialLink {
   width: 38px;

@@ -353,8 +353,13 @@
   background: var(--pink);
 }
 
-.prevBtn { left: 1rem; }
-.nextBtn { right: 1rem; }
+.prevBtn {
+  left: 1rem;
+}
+
+.nextBtn {
+  right: 1rem;
+}
 
 .captionBar {
   display: flex;
@@ -411,7 +416,18 @@
 }
 
 /* Responsive */
+@media (max-width: 900px) {
+  .section {
+    margin-top: 2rem;
+  }
+}
+
 @media (max-width: 640px) {
-  .photoViewport { height: 280px; }
-  .grid { grid-template-columns: 1fr; }
+  .photoViewport {
+    height: 280px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }

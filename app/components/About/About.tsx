@@ -57,8 +57,8 @@ export default function About() {
                   </svg>
                 </span>
                 <div>
-                  <div className={styles.badgeLabel}>Positions</div>
-                  <div className={styles.badgeValue}>9+ Roles</div>
+                  <div className={styles.badgeLabel}>Projects</div>
+                  <div className={styles.badgeValue}>7+ Built</div>
                 </div>
               </div>
             </div>

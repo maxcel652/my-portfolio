@@ -34,7 +34,9 @@
   transition: color var(--t-base);
 }
 
-.logo:hover { color: var(--pink); }
+.logo:hover {
+  color: var(--pink);
+}
 
 .logoTag {
   color: var(--pink);
@@ -115,11 +117,21 @@
   transition: transform var(--t-base), opacity var(--t-base), background var(--t-fast);
 }
 
-.hamburger:hover span { background: var(--pink); }
+.hamburger:hover span {
+  background: var(--pink);
+}
 
-.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg);  }
-.hamburger.open span:nth-child(2) { opacity: 0;                                 }
-.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
 
 /* ── Mobile Menu ── */
 .mobileMenu {
@@ -154,8 +166,14 @@
   transition: color var(--t-fast), background var(--t-fast);
 }
 
-.mobileLink:hover { background: var(--bg-glass); color: var(--text-primary); }
-.mobileLink.active { color: var(--pink); }
+.mobileLink:hover {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+}
+
+.mobileLink.active {
+  color: var(--pink);
+}
 
 .mobileCvBtn {
   margin-top: 0.5rem;
@@ -164,7 +182,27 @@
 
 /* ── Responsive ── */
 @media (max-width: 1024px) {
-  .links, .cvBtn { display: none; }
-  .hamburger { display: flex; }
-  .mobileMenu { display: flex; }
+
+  /* ── Logo ── */
+  .logo {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    transition: color var(--t-base);
+  }
+
+  .links,
+  .cvBtn {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobileMenu {
+    display: flex;
+  }
 }

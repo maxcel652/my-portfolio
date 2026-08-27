@@ -4,8 +4,19 @@
   overflow: hidden;
 }
 
-.orbLeft  { top: 5%;   left: -8%;  opacity: 0.2; animation-delay: 0s; }
-.orbRight { bottom: 0; right: -6%; opacity: 0.2; animation-delay: 3s; }
+.orbLeft {
+  top: 5%;
+  left: -8%;
+  opacity: 0.2;
+  animation-delay: 0s;
+}
+
+.orbRight {
+  bottom: 0;
+  right: -6%;
+  opacity: 0.2;
+  animation-delay: 3s;
+}
 
 .cardGrid {
   display: grid;
@@ -38,7 +49,9 @@
   transition: transform 0.4s var(--ease);
 }
 
-.card:hover::before { transform: scaleX(1); }
+.card:hover::before {
+  transform: scaleX(1);
+}
 
 /* Icon */
 .iconWrap {
@@ -108,8 +121,21 @@
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
-  .cardGrid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .section {
+    margin-top: 2rem;
+  }
+
+  .cardGrid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
+
 @media (min-width: 600px) and (max-width: 900px) {
-  .cardGrid { grid-template-columns: repeat(2, 1fr); max-width: 100%; }
+  .cardGrid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 100%;
+  }
 }

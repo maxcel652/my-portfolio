@@ -9,8 +9,21 @@
 }
 
 /* ── Orbs ── */
-.orbLeft  { top: 10%; left: -10%; width: 500px; height: 500px; animation-delay: 0s;   }
-.orbRight { bottom: 5%; right: -5%; width: 400px; height: 400px; animation-delay: 3s; }
+.orbLeft {
+  top: 10%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  animation-delay: 0s;
+}
+
+.orbRight {
+  bottom: 5%;
+  right: -5%;
+  width: 400px;
+  height: 400px;
+  animation-delay: 3s;
+}
 
 /* ── Particles ── */
 .particles {
@@ -29,8 +42,13 @@
   animation: particle-drift linear infinite;
 }
 
-.particle:nth-child(odd)  { background: var(--violet); }
-.particle:nth-child(3n)   { background: rgba(217, 70, 239, 0.6); }
+.particle:nth-child(odd) {
+  background: var(--violet);
+}
+
+.particle:nth-child(3n) {
+  background: rgba(217, 70, 239, 0.6);
+}
 
 /* ── Layout ── */
 .content {
@@ -47,14 +65,11 @@
 
 /* ── Left text ── */
 .left {
-  opacity: 0;
-  transform: translateX(-40px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
-}
-
-.left.loaded {
-  opacity: 1;
-  transform: translateX(0);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 620px;
+  animation: slide-in-left 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 /* Badge */
@@ -99,7 +114,9 @@
   background-clip: text;
 }
 
-.whiteLine { color: var(--text-primary); }
+.whiteLine {
+  color: var(--text-primary);
+}
 
 /* Typewriter */
 .typewriter {
@@ -143,7 +160,8 @@
 /* Social links */
 .socials {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.6rem;
   margin-bottom: 3rem;
 }
 
@@ -188,21 +206,16 @@
   border-radius: var(--r-full);
 }
 
-.scrollText { color: var(--text-faint); }
+.scrollText {
+  color: var(--text-faint);
+}
 
 /* ── Right avatar ── */
 .right {
   display: flex;
   justify-content: center;
   align-items: center;
-  opacity: 0;
-  transform: translateX(40px);
-  transition: opacity 0.8s 0.3s var(--ease), transform 0.8s 0.3s var(--ease);
-}
-
-.right.loaded {
-  opacity: 1;
-  transform: translateX(0);
+  animation: slide-in-right 0.8s 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 .avatarWrapper {
@@ -212,26 +225,41 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  animation: floatAnim 6s ease-in-out infinite;
 }
 
-/* Rotating rings */
+/* Rotating rings around image */
 .ring {
   position: absolute;
-  inset: -10px;
+  inset: -14px;
   border-radius: 50%;
   border: 2px solid transparent;
   border-top-color: var(--pink);
   border-right-color: var(--violet);
-  animation: spin-slow 6s linear infinite;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+  animation: spinClockwise 7s linear infinite;
+  pointer-events: none;
 }
 
 .ring2 {
   position: absolute;
-  inset: -20px;
+  inset: -28px;
   border-radius: 50%;
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  border-bottom-color: var(--violet);
-  animation: spin-slow 10s linear infinite reverse;
+  border: 2px solid transparent;
+  border-bottom-color: var(--pink);
+  border-left-color: var(--violet);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+  animation: spinCounterClockwise 11s linear infinite;
+  pointer-events: none;
+}
+
+.ring3 {
+  position: absolute;
+  inset: -42px;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 242, 254, 0.35);
+  animation: spinClockwise 18s linear infinite;
+  pointer-events: none;
 }
 
 /* Avatar circle */
@@ -247,7 +275,13 @@
   position: relative;
   z-index: 1;
   overflow: hidden;
-  box-shadow: var(--glow-pink), var(--glow-violet), inset 0 0 60px rgba(139,92,246,0.1);
+  box-shadow: var(--glow-pink), var(--glow-violet), inset 0 0 60px rgba(59, 130, 246, 0.15);
+  transition: transform var(--t-base), box-shadow var(--t-base);
+}
+
+.avatar:hover {
+  transform: scale(1.03);
+  box-shadow: var(--glow-btn), var(--glow-violet);
 }
 
 .avatarInner {
@@ -291,28 +325,117 @@
   border: 1px solid var(--border-glow);
   backdrop-filter: blur(10px);
   box-shadow: var(--glow-pink);
-  animation: float-rotate 4s ease-in-out infinite;
+  animation: floatRotate 4s ease-in-out infinite;
   cursor: default;
+}
+
+/* Local Keyframe Definitions for Scoped Animations */
+@keyframes spinClockwise {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinCounterClockwise {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes floatAnim {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes floatRotate {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(8deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
 }
 
 /* ── Responsive ── */
 @media (max-width: 1024px) {
+  .hero {
+    position: relative;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    margin-top: 2rem;
+    padding-top: 80px;
+    background: var(--bg-primary);
+  }
+
   .content {
     grid-template-columns: 1fr;
     text-align: center;
   }
-  .right { order: -1; }
-  .avatarWrapper { width: 260px; height: 260px; }
-  .avatar { width: 220px; height: 220px; }
-  .avatarInitials { font-size: 3rem; }
-  .tagline { margin-left: auto; margin-right: auto; }
-  .cta { justify-content: center; }
-  .socials { justify-content: center; }
-  .scrollHint { justify-content: center; }
-  .badge { justify-content: center; }
+
+  .right {
+    order: -1;
+  }
+
+  .avatarWrapper {
+    width: 260px;
+    height: 260px;
+  }
+
+  .avatar {
+    width: 220px;
+    height: 220px;
+  }
+
+  .avatarInitials {
+    font-size: 3rem;
+  }
+
+  .tagline {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta {
+    justify-content: center;
+  }
+
+  .socials {
+    justify-content: center;
+  }
+
+  .scrollHint {
+    justify-content: center;
+  }
+
+  .badge {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 480px) {
-  .heading { font-size: clamp(2.5rem, 10vw, 3.5rem); }
-  .cta { flex-direction: column; align-items: stretch; }
+  .heading {
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
+  }
 }
